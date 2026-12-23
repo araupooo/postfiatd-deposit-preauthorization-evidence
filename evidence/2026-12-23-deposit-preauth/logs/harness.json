@@ -1,0 +1,819 @@
+{
+  "cases": [
+    {
+      "actual": [
+        19,
+        112,
+        "p",
+        "P",
+        8,
+        64,
+        16777216
+      ],
+      "case": "constants_and_types",
+      "expected": [
+        19,
+        112,
+        "p",
+        "P",
+        8,
+        64,
+        16777216
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temDISABLED",
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "amendment_gate_order",
+      "expected": [
+        "temDISABLED",
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "consumer_credential_feature_gates",
+      "expected": [
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "case": "preflight_exactly_one_of_four",
+      "expected": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temINVALID_ACCOUNT_ID",
+        "temINVALID_ACCOUNT_ID"
+      ],
+      "case": "preflight_zero_target",
+      "expected": [
+        "temINVALID_ACCOUNT_ID",
+        "temINVALID_ACCOUNT_ID"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temCANNOT_PREAUTH_SELF",
+        "tesSUCCESS"
+      ],
+      "case": "preflight_self_authorize_vs_unauthorize",
+      "expected": [
+        "temCANNOT_PREAUTH_SELF",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temARRAY_EMPTY",
+        "temARRAY_TOO_LARGE",
+        "tesSUCCESS"
+      ],
+      "case": "check_array_empty_and_too_large",
+      "expected": [
+        "temARRAY_EMPTY",
+        "temARRAY_TOO_LARGE",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temINVALID_ACCOUNT_ID",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "case": "check_array_issuer_and_type_bounds",
+      "expected": [
+        "temINVALID_ACCOUNT_ID",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temMALFORMED",
+        "tesSUCCESS",
+        "temARRAY_TOO_LARGE"
+      ],
+      "case": "check_array_duplicates_and_order",
+      "expected": [
+        "temMALFORMED",
+        "tesSUCCESS",
+        "temARRAY_TOO_LARGE"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "temARRAY_EMPTY"
+      ],
+      "case": "preflight_credential_arrays_both_directions",
+      "expected": [
+        "tesSUCCESS",
+        "temARRAY_EMPTY"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_TARGET",
+        "tecDUPLICATE",
+        "tesSUCCESS"
+      ],
+      "case": "preclaim_authorize_target_then_duplicate",
+      "expected": [
+        "tecNO_TARGET",
+        "tecDUPLICATE",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_ENTRY",
+        "tesSUCCESS"
+      ],
+      "case": "preclaim_unauthorize_no_entry",
+      "expected": [
+        "tecNO_ENTRY",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_ISSUER",
+        "tecDUPLICATE",
+        "tesSUCCESS"
+      ],
+      "case": "preclaim_authorize_creds_issuer_order",
+      "expected": [
+        "tecNO_ISSUER",
+        "tecDUPLICATE",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_ENTRY",
+        "tesSUCCESS"
+      ],
+      "case": "preclaim_unauthorize_creds_no_issuer_check",
+      "expected": [
+        "tecNO_ENTRY",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          "target"
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          false,
+          null
+        ],
+        [
+          "tefINTERNAL",
+          0,
+          false,
+          null
+        ]
+      ],
+      "case": "apply_authorize_reserve_equality",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          "target"
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          false,
+          null
+        ],
+        [
+          "tefINTERNAL",
+          0,
+          false,
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "tecDIR_FULL",
+          2,
+          true,
+          "target"
+        ]
+      ],
+      "case": "apply_authorize_dir_full_partial",
+      "expected": [
+        [
+          "tecDIR_FULL",
+          2,
+          true,
+          "target"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          [
+            [
+              "a",
+              "t"
+            ],
+            [
+              "b",
+              "u"
+            ]
+          ]
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          false,
+          null
+        ]
+      ],
+      "case": "apply_authorize_creds_sorted_stored",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          [
+            [
+              "a",
+              "t"
+            ],
+            [
+              "b",
+              "u"
+            ]
+          ]
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          false,
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "tecNO_ENTRY",
+          1,
+          false,
+          false
+        ],
+        [
+          "tefBAD_LEDGER",
+          1,
+          false,
+          false
+        ],
+        [
+          "tefINTERNAL",
+          1,
+          true,
+          false
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          false,
+          true
+        ]
+      ],
+      "case": "remove_from_ledger_paths",
+      "expected": [
+        [
+          "tecNO_ENTRY",
+          1,
+          false,
+          false
+        ],
+        [
+          "tefBAD_LEDGER",
+          1,
+          false,
+          false
+        ],
+        [
+          "tefINTERNAL",
+          1,
+          true,
+          false
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          false,
+          true
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "case": "check_fields_credential_ids",
+      "expected": [
+        "tesSUCCESS",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecBAD_CREDENTIALS",
+        "tecBAD_CREDENTIALS",
+        "tecBAD_CREDENTIALS",
+        "tesSUCCESS"
+      ],
+      "case": "valid_credential_checks",
+      "expected": [
+        "tecBAD_CREDENTIALS",
+        "tecBAD_CREDENTIALS",
+        "tecBAD_CREDENTIALS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "case": "credential_expiry_strict_greater",
+      "expected": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecEXPIRED",
+        "tecEXPIRED",
+        "tesSUCCESS"
+      ],
+      "case": "verify_expired_before_flag",
+      "expected": [
+        "tecEXPIRED",
+        "tecEXPIRED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_PERMISSION"
+      ],
+      "case": "verify_flag_and_self_bypass",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "case": "verify_account_entry_suffices",
+      "expected": [
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "case": "verify_credential_set_exact_match",
+      "expected": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "payment_ripple_gates",
+      "expected": [
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "case": "payment_direct_xrp_reserve_exemption",
+      "expected": [
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecEXPIRED",
+        "tesSUCCESS"
+      ],
+      "case": "payment_mpt_direct_verify_unconditional",
+      "expected": [
+        "tecEXPIRED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "case": "escrow_finish_verify_gate",
+      "expected": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "paychan_claim_verify_gate",
+      "expected": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "postponed-to-doApply",
+        "tecEXPIRED",
+        "tesSUCCESS"
+      ],
+      "case": "delete_account_destination_auth",
+      "expected": [
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "postponed-to-doApply",
+        "tecEXPIRED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "deletable",
+        "tecHAS_OBLIGATIONS"
+      ],
+      "case": "account_delete_non_obligation",
+      "expected": [
+        "deletable",
+        "tecHAS_OBLIGATIONS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "disallow-incoming-only",
+        "no-verify-call"
+      ],
+      "case": "check_creation_no_deposit_auth",
+      "expected": [
+        "disallow-incoming-only",
+        "no-verify-call"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "malformedRequest",
+        "malformedRequest",
+        "account-keylet",
+        "malformedAuthorizedCredentials",
+        "malformedAuthorizedCredentials",
+        "malformedAuthorizedCredentials",
+        "credentials-keylet"
+      ],
+      "case": "rpc_parse_deposit_preauth",
+      "expected": [
+        "malformedRequest",
+        "malformedRequest",
+        "account-keylet",
+        "malformedAuthorizedCredentials",
+        "malformedAuthorizedCredentials",
+        "malformedAuthorizedCredentials",
+        "credentials-keylet"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "case": "rpc_deposit_authorized_basic",
+      "expected": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rpcINVALID_PARAMS",
+        "rpcINVALID_PARAMS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS"
+      ],
+      "case": "rpc_deposit_authorized_credential_validation",
+      "expected": [
+        "rpcINVALID_PARAMS",
+        "rpcINVALID_PARAMS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS",
+        "rpcBAD_CREDENTIALS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true
+      ],
+      "case": "namespace_separation",
+      "expected": [
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          "target"
+        ],
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          0,
+          false,
+          true
+        ],
+        "tecNO_PERMISSION"
+      ],
+      "case": "lifecycle_authorize_deposit_unauthorize",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          "target"
+        ],
+        "tesSUCCESS",
+        [
+          "tesSUCCESS",
+          0,
+          false,
+          true
+        ],
+        "tecNO_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          [
+            [
+              "a",
+              "t"
+            ],
+            [
+              "b",
+              "u"
+            ]
+          ]
+        ],
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        [
+          "tesSUCCESS",
+          0,
+          false,
+          true
+        ]
+      ],
+      "case": "lifecycle_credentials_exact_set",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1,
+          false,
+          [
+            [
+              "a",
+              "t"
+            ],
+            [
+              "b",
+              "u"
+            ]
+          ]
+        ],
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        [
+          "tesSUCCESS",
+          0,
+          false,
+          true
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        -299,
+        -276,
+        -273,
+        -268,
+        -267,
+        -253,
+        -252,
+        -195,
+        -192,
+        0,
+        121,
+        133,
+        138,
+        139,
+        140,
+        141,
+        148,
+        149,
+        151,
+        193
+      ],
+      "case": "exact_result_codes",
+      "expected": [
+        -299,
+        -276,
+        -273,
+        -268,
+        -267,
+        -253,
+        -252,
+        -195,
+        -192,
+        0,
+        121,
+        133,
+        138,
+        139,
+        140,
+        141,
+        148,
+        149,
+        151,
+        193
+      ],
+      "pass": true
+    },
+    {
+      "actual": "ab94fecf87470859ba683c1bbfde631e8525e8a2baf3132f836700cabb40358f",
+      "case": "constants_canonical_sha256_full",
+      "expected": "ab94fecf87470859ba683c1bbfde631e8525e8a2baf3132f836700cabb40358f",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "ab94fecf87470859ba683c1bbfde631e8525e8a2baf3132f836700cabb40358f",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}
